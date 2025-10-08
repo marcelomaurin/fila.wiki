@@ -1,129 +1,189 @@
+FILA — Módulo Principal (Projeto Fila)
+
 FILA é o aplicativo orquestrador do Projeto Fila. Ele centraliza a configuração do sistema de filas e coordena a comunicação entre:
 
-Guichê (emissão/gestão de tickets e chamadas)
+Guichê — emissão/gestão de tickets e chamadas
 
-Painel (exibição das senhas em TVs/Android)
+Painel — exibição das senhas em TVs/Android
 
 O Projeto Fila é Open Source e gratuito para uso. Algumas funcionalidades online podem ser pagas.
 
-Objetivo
+Navegação
 
-Apoiar micro e pequenas empresas, clínicas e hospitais no controle de atendimento por meio de filas e divulgação de informações em painéis.
+[[Instalação]]
 
+[[Configuração]]
+
+[[Uso]]
+
+[[Troubleshooting]]
+
+[[Homologação de Hardwares]]
+
+[[Licença]]
+
+[[Suporte]]
+
+Visão Geral
+
+Destinado a micro e pequenas empresas, clínicas e hospitais.
+
+Auxilia no controle de atendimento por filas e na divulgação de informações via Painel.
+
+Requisito crítico: definir IP fixo para a TV/Android (Painel) e configurar esse IP no Guichê.
+
+Repositório
+
+Repositórios e instaladores são separados por aplicação (FILA / Guichê / Painel). Consulte a organização do seu Git para os links de cada módulo.
+
+Instalação.md
+Instalação — FILA
 Requisitos
 
 Windows (32/64 bits)
 
-Rede local estável (FILA, Guichê e Painel devem conseguir se comunicar)
+Rede local estável (FILA, Guichê e Painel precisam se comunicar)
 
-Painel em TV/Android com IP fixo (recomendado)
+(Opcional) Impressora térmica suportada pelo Guichê (prioridade: Elgin i9)
 
-Guichê instalado nos postos de atendimento
+Passos
 
-(Opcional) Impressora térmica suportada pelo Guichê — suporte priorizado: Elgin i9
+Obtenha o executável FILA (pasta/artefato do módulo no Git).
 
-Importante: o IP do Painel é configurado no Guichê. O FILA coordena a orquestração e as filas.
+Copie para uma pasta com permissão de leitura/escrita.
 
-Instalação
+Evite C:\Program Files se não tiver privilégios elevados.
 
-Baixe/obtenha o executável FILA.
+Instale/prepare os outros módulos conforme necessário:
 
-Copie para uma pasta com permissão de leitura/escrita (evite C:\Program Files se não tiver privilégios).
+Painel em TV/Android (defina IP fixo).
 
-(Recomendado) Garanta que o Painel (TV/Android) tenha IP fixo.
+Guichê nos postos de atendimento.
 
-Instale/prepare o Guichê nos postos que emitem/chamam senhas.
+Primeira execução: abra o FILA para criar/validar suas configurações básicas.
 
-Configuração rápida
+Configuração.md
+Configuração — FILA
+Rede
 
-Abra o FILA e defina a estrutura:
+Painel (TV/Android): defina IP fixo.
+
+Guichê: configure o IP do Painel (para que as chamadas apareçam na TV).
+
+Topologia: garanta que FILA/Guichê/Painel estejam na mesma sub-rede ou com rotas/firewall liberados.
+
+Filas e Guichês
+
+No FILA, cadastre:
 
 Filas/Serviços (ex.: Geral, Preferencial, Exames)
 
 Guichês (ex.: Guichê 1, Guichê 2, …)
 
-(Opcional) Regras de prioridade/prefixos de senha
+(Opcional) Regras de prioridade e prefixos de senha (ex.: A001, P001)
 
-Painel:
+Impressão (operada via Guichê)
 
-Configure IP fixo na TV/Android.
+Instale a impressora térmica (ex.: Elgin i9).
 
-No Guichê, informe o IP do Painel para que as chamadas apareçam na TV.
+Teste a impressão no utilitário do fabricante.
 
-Rede:
+No Guichê, selecione modelo/porta corretos.
 
-Confirme que FILA/Guichê/Painel estão na mesma sub-rede ou com rotas/firewall liberados.
+Dica: O Painel geralmente não requer configuração além do IP fixo. O vínculo com o Painel é feito no Guichê.
 
-O Painel geralmente não requer configuração além do IP fixo; o vínculo com o Painel é feito no Guichê.
+Uso.md
+Uso — FILA
+Fluxo recomendado
 
-Uso (fluxo recomendado)
-
-Inicie o FILA (servidor/coordenação).
+Inicie FILA (servidor/orquestração).
 
 Inicie o Painel (TV/Android com IP fixo).
 
 Inicie o Guichê nos postos de atendimento.
 
-Emissão de ticket (Guichê):
+Emissão de ticket (no Guichê): imprime e entrega ao usuário.
 
-Imprima o ticket (se aplicável) e entregue ao usuário.
-
-Chamada (Guichê):
-
-Ao chamar uma senha, o Guichê envia o evento ao Painel.
-
-O Painel exibe a chamada imediatamente.
+Chamada (no Guichê): ao chamar, o evento é enviado ao Painel, que exibe a senha.
 
 Boas práticas
 
-Verifique conectividade (ping) entre Guichê ↔ Painel.
+Antes do expediente, faça um teste de chamada.
 
 Prefira rede cabeada para o Painel quando possível.
 
-Antes do expediente, faça um teste de chamada.
+Monitore a conectividade (ping) Guichê ↔ Painel.
 
-Troubleshooting
+Troubleshooting.md
+Troubleshooting — FILA
 Painel não exibe chamadas
 
-Confirme o IP do Painel configurado no Guichê.
+Verifique IP do Painel configurado no Guichê.
 
-Verifique se estão na mesma rede e se o firewall permite tráfego entre os hosts.
+Confirme que estão na mesma rede/sub-rede.
 
-Reinicie o Painel e refaça um teste de chamada.
+Libere o tráfego no firewall.
+
+Reinicie o Painel e refaça um teste de chamada pelo Guichê.
 
 Impressão falhando (no Guichê)
 
-Verifique driver/porta/modelo (ex.: Elgin i9).
+Confirme driver/porta/modelo (ex.: Elgin i9).
 
-Teste impressão fora do sistema (utilitário do fabricante).
+Teste impressão no utilitário do fabricante.
 
-Cheque papel/bobina e energia.
+Verifique papel/bobina e alimentação.
 
-Lentidão/queda de conexão
+Lentidão/quedas
 
-Teste estabilidade do Wi-Fi; use cabo se possível.
+Avalie estabilidade do Wi-Fi; use cabo se possível.
 
-Evite NAT duplo/VLANs com broadcast bloqueado (se sua topologia usar).
+Evite NAT duplo ou VLANs que bloqueiem broadcast/mensageria (se sua topologia usar).
 
-Licença
+Outras dúvidas
 
-O Projeto é Open Source com uso livre.
+Veja também: [[Suporte]] e [[FAQ do projeto no seu repositório principal]] (se houver).
+
+Homologação de Hardwares.md
+Homologação de Hardwares — FILA
+
+O Projeto Fila está aberto a homologar novos hardwares (impressoras, controladoras, IoT etc.).
+Se você é fabricante/desenvolvedor e deseja integrar seu dispositivo:
+
+Entre em contato (ver [[Suporte]])
+
+Envie especificações/SDK/driver e protocolo de comunicação
+
+Será combinado um roteiro de testes e critérios de validação
+
+Suporte atual priorizado para Elgin i9.
+
+Licença.md
+Licença — FILA
+
+O Projeto é Open Source e permite uso livre (sem taxas/mensalidades).
 
 Redistribuição/modificação dependem de autorização prévia do fabricante (Maurinsoft).
 
-A Maurinsoft reserva o direito de comercializar o software e não permite customizações não autorizadas (incluindo fontes).
+A Maurinsoft reserva-se o direito de venda/comercialização e não permite customizações não autorizadas (inclusive fontes).
 
-Suporte / Contato
+Para customizações comerciais, entre em contato (ver [[Suporte]]).
 
-E-mail (técnico/comercial): marcelomaurinmartins@gmail.com
+Suporte.md
+Suporte — FILA
+
+Em caso de dúvidas/dificuldades, entre em contato. Normalmente a resposta é feita por post público direcionado a você.
+
+Idiomas: Português e Inglês
+
+Bugs: serão corrigidos
+
+Melhorias: avaliadas comercialmente
+
+Contato técnico e comercial
+
+Email: marcelomaurinmartins@gmail.com
 
 Assunto: “Suporte” (técnico) ou “Comercial” (customização)
 
 WhatsApp: +55 16 98143-4112
-
-Dúvidas em Português ou Inglês. Bugs são corrigidos; melhorias são avaliadas comercialmente.
-
-Observações
-
-O Projeto Fila aceita homologação de novos hardwares (impressoras, controladoras, IoT).
-Interessados: enviar especificações/SDK/protocolo para análise.
