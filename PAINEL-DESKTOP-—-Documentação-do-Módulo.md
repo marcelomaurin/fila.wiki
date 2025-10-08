@@ -117,10 +117,5 @@ com foco em **visibilidade, estabilidade** e **baixa necessidade de configuraç�
 - **WhatsApp:** `+55 16 98143-4112`
 
 > Dúvidas em **Português** ou **Inglês**. **Bugs** são corrigidos; **melhorias** são avaliadas comercialmente.
-"""
 
-path = "/mnt/data/PAINEL_DESKTOP_Documentacao.md"
-with open(path, "w", encoding="utf-8") as f:
-    f.write(content)
 
-path
